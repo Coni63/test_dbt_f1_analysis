@@ -2,19 +2,446 @@ version: 2
 
 sources:
   - name: f1
-    schema: f1_analysis
+    description: "Formula 1 racing data from various sources"
     tables:
       - name: circuits
+        description: "F1 racing circuits information"
+        columns:
+          - name: circuitId
+            description: "Primary key for circuit"
+            tests:
+              - unique
+              - not_null
+          - name: circuitRef
+            description: "Circuit reference code"
+          - name: name
+            description: "Circuit name"
+          - name: location
+            description: "Circuit location"
+          - name: country
+            description: "Circuit country"
+          - name: lat
+            description: "Latitude coordinate"
+          - name: lng
+            description: "Longitude coordinate"
+          - name: alt
+            description: "Altitude in meters"
+          - name: url
+            description: "Wikipedia URL"
+
+      - name: constructors
+        description: "F1 constructor teams information"
+        columns:
+          - name: constructorId
+            description: "Primary key for constructor"
+            tests:
+              - unique
+              - not_null
+          - name: constructorRef
+            description: "Constructor reference code"
+          - name: name
+            description: "Constructor team name"
+          - name: nationality
+            description: "Constructor nationality"
+          - name: url
+            description: "Wikipedia URL"
+
       - name: constructor_results
+        description: "Constructor race results"
+        columns:
+          - name: constructorResultsId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: constructorId
+            description: "Foreign key to constructors table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'constructors')
+                    field: constructorId
+          - name: points
+            description: "Points earned"
+          - name: status
+            description: "Result status"
+
       - name: constructor_standings
-      - name: constructor
-      - name: driver_standings
+        description: "Constructor championship standings"
+        columns:
+          - name: constructorStandingsId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: constructorId
+            description: "Foreign key to constructors table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'constructors')
+                    field: constructorId
+          - name: points
+            description: "Total points"
+          - name: position
+            description: "Position in standings"
+          - name: positionText
+            description: "Position as text"
+          - name: wins
+            description: "Number of wins"
+
       - name: drivers
+        description: "F1 drivers information"
+        columns:
+          - name: driverId
+            description: "Primary key for driver"
+            tests:
+              - unique
+              - not_null
+          - name: driverRef
+            description: "Driver reference code"
+          - name: number
+            description: "Driver number"
+          - name: code
+            description: "Driver code (short name)"
+          - name: forename
+            description: "Driver first name"
+          - name: surname
+            description: "Driver last name"
+          - name: dob
+            description: "Date of birth"
+          - name: nationality
+            description: "Driver nationality"
+          - name: url
+            description: "Wikipedia URL"
+
+      - name: driver_standings
+        description: "Driver championship standings"
+        columns:
+          - name: driverStandingsId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: points
+            description: "Total points"
+          - name: position
+            description: "Position in standings"
+          - name: positionText
+            description: "Position as text"
+          - name: wins
+            description: "Number of wins"
+
       - name: lap_times
+        description: "Lap time data for races"
+        columns:
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: lap
+            description: "Lap number"
+          - name: position
+            description: "Position in lap"
+          - name: time
+            description: "Lap time as string"
+          - name: milliseconds
+            description: "Lap time in milliseconds"
+
       - name: pit_stops
+        description: "Pit stop data for races"
+        columns:
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: stop
+            description: "Stop number"
+          - name: lap
+            description: "Lap number"
+          - name: time
+            description: "Time of pit stop"
+          - name: duration
+            description: "Duration of pit stop"
+          - name: milliseconds
+            description: "Duration in milliseconds"
+
       - name: qualifying
+        description: "Qualifying results"
+        columns:
+          - name: qualifyId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: constructorId
+            description: "Foreign key to constructors table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'constructors')
+                    field: constructorId
+          - name: number
+            description: "Car number"
+          - name: position
+            description: "Qualifying position"
+          - name: q1
+            description: "Q1 lap time"
+          - name: q2
+            description: "Q2 lap time"
+          - name: q3
+            description: "Q3 lap time"
+
       - name: races
+        description: "Race information"
+        columns:
+          - name: raceId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: year
+            description: "Race year"
+          - name: round
+            description: "Round number in season"
+          - name: circuitId
+            description: "Foreign key to circuits table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'circuits')
+                    field: circuitId
+          - name: name
+            description: "Race name"
+          - name: date
+            description: "Race date"
+          - name: time
+            description: "Race start time"
+          - name: url
+            description: "Wikipedia URL"
+          - name: fp1_date
+            description: "Free practice 1 date"
+          - name: fp1_time
+            description: "Free practice 1 time"
+          - name: fp2_date
+            description: "Free practice 2 date"
+          - name: fp2_time
+            description: "Free practice 2 time"
+          - name: fp3_date
+            description: "Free practice 3 date"
+          - name: fp3_time
+            description: "Free practice 3 time"
+          - name: quali_date
+            description: "Qualifying date"
+          - name: quali_time
+            description: "Qualifying time"
+          - name: sprint_date
+            description: "Sprint race date"
+          - name: sprint_time
+            description: "Sprint race time"
+
       - name: results
+        description: "Race results"
+        columns:
+          - name: resultId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: constructorId
+            description: "Foreign key to constructors table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'constructors')
+                    field: constructorId
+          - name: number
+            description: "Car number"
+          - name: grid
+            description: "Starting grid position"
+          - name: position
+            description: "Finishing position"
+          - name: positionText
+            description: "Finishing position as text"
+          - name: positionOrder
+            description: "Position order"
+          - name: points
+            description: "Points earned"
+          - name: laps
+            description: "Number of laps completed"
+          - name: time
+            description: "Finishing time"
+          - name: milliseconds
+            description: "Finishing time in milliseconds"
+          - name: fastestLap
+            description: "Fastest lap number"
+          - name: rank
+            description: "Fastest lap rank"
+          - name: fastestLapTime
+            description: "Fastest lap time"
+          - name: fastestLapSpeed
+            description: "Fastest lap speed"
+          - name: statusId
+            description: "Foreign key to status table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'status')
+                    field: statusId
+
       - name: seasons
+        description: "F1 seasons"
+        columns:
+          - name: year
+            description: "Primary key - season year"
+            tests:
+              - unique
+              - not_null
+          - name: url
+            description: "Wikipedia URL"
+
       - name: sprint_results
+        description: "Sprint race results"
+        columns:
+          - name: resultId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: raceId
+            description: "Foreign key to races table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'races')
+                    field: raceId
+          - name: driverId
+            description: "Foreign key to drivers table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'drivers')
+                    field: driverId
+          - name: constructorId
+            description: "Foreign key to constructors table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'constructors')
+                    field: constructorId
+          - name: number
+            description: "Car number"
+          - name: grid
+            description: "Starting grid position"
+          - name: position
+            description: "Finishing position"
+          - name: positionText
+            description: "Finishing position as text"
+          - name: positionOrder
+            description: "Position order"
+          - name: points
+            description: "Points earned"
+          - name: laps
+            description: "Number of laps completed"
+          - name: time
+            description: "Finishing time"
+          - name: milliseconds
+            description: "Finishing time in milliseconds"
+          - name: fastestLap
+            description: "Fastest lap number"
+          - name: fastestLapTime
+            description: "Fastest lap time"
+          - name: statusId
+            description: "Foreign key to status table"
+            tests:
+              - relationships:
+                  arguments:
+                    to: source('f1', 'status')
+                    field: statusId
+
       - name: status
+        description: "Status codes for race results"
+        columns:
+          - name: statusId
+            description: "Primary key"
+            tests:
+              - unique
+              - not_null
+          - name: status
+            description: "Status description"
