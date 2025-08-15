@@ -14,3 +14,68 @@ models:
         description: "firstName of the driver"
       - name: lastName
         description: "lastName of the driver"
+  - name: qualifying_best_time
+    description: "List best qualifying time per race and driver"
+    columns:
+      - name: raceId
+        description: "Foreign key to races table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'races')
+                field: raceId
+      - name: driverId
+        description: "Foreign key to drivers table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'drivers')
+                field: driverId
+      - name: constructorId
+        description: "Foreign key to constructors table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'constructors')
+                field: constructorId
+      - name: position
+        description: "Qualifying position"
+      - name: best_time_ms
+        description: "Best time set in qualification (Q1, Q2 or Q3)"
+  - name: qualifying_teammates
+    description: "Comparison of qualifying times per constructor"
+    columns:
+      - name: raceId
+        description: "Foreign key to races table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'races')
+                field: raceId
+      - name: constructorId
+        description: "Foreign key to constructors table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'constructors')
+                field: constructorId
+      - name: driver1_id
+        description: "Foreign key to drivers table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'drivers')
+                field: driverId
+      - name: driver2_id
+        description: "Foreign key to drivers table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'drivers')
+                field: driverId
+      - name: driver1_time
+        description: "Best time set in qualification (Q1, Q2 or Q3) by the best driver"
+      - name: driver2_time
+        description: "Best time set in qualification (Q1, Q2 or Q3) by the second driver"
+      - name: delta_ms
+        description: "Difference of qualification time between drivers"

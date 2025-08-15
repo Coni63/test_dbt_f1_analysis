@@ -1,7 +1,7 @@
 version: 2
 
 sources:
-  - name: f1
+  - name: f1_analysis
     description: "Formula 1 racing data from various sources"
     tables:
       - name: circuits
@@ -59,14 +59,14 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: constructorId
             description: "Foreign key to constructors table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'constructors')
+                    to: source('f1_analysis', 'constructors')
                     field: constructorId
           - name: points
             description: "Points earned"
@@ -86,14 +86,14 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: constructorId
             description: "Foreign key to constructors table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'constructors')
+                    to: source('f1_analysis', 'constructors')
                     field: constructorId
           - name: points
             description: "Total points"
@@ -142,14 +142,14 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: points
             description: "Total points"
@@ -168,14 +168,14 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: lap
             description: "Lap number"
@@ -194,14 +194,14 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: stop
             description: "Stop number"
@@ -227,21 +227,21 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: constructorId
             description: "Foreign key to constructors table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'constructors')
+                    to: source('f1_analysis', 'constructors')
                     field: constructorId
           - name: number
             description: "Car number"
@@ -271,7 +271,7 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'circuits')
+                    to: source('f1_analysis', 'circuits')
                     field: circuitId
           - name: name
             description: "Race name"
@@ -315,21 +315,21 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: constructorId
             description: "Foreign key to constructors table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'constructors')
+                    to: source('f1_analysis', 'constructors')
                     field: constructorId
           - name: number
             description: "Car number"
@@ -362,7 +362,7 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'status')
+                    to: source('f1_analysis', 'status')
                     field: statusId
 
       - name: seasons
@@ -389,21 +389,21 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'races')
+                    to: source('f1_analysis', 'races')
                     field: raceId
           - name: driverId
             description: "Foreign key to drivers table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'drivers')
+                    to: source('f1_analysis', 'drivers')
                     field: driverId
           - name: constructorId
             description: "Foreign key to constructors table"
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'constructors')
+                    to: source('f1_analysis', 'constructors')
                     field: constructorId
           - name: number
             description: "Car number"
@@ -432,7 +432,7 @@ sources:
             tests:
               - relationships:
                   arguments:
-                    to: source('f1', 'status')
+                    to: source('f1_analysis', 'status')
                     field: statusId
 
       - name: status

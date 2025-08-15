@@ -10,3 +10,34 @@ models:
         description: "lastName of the driver"
       - name: victory
         description: "number of victories"
+  - name: qualifying_delta
+    description: "Comparison of qualifying times per constructor"
+    columns:
+      - name: delta_ms
+        description: "Average difference of qualification time between drivers"
+      - name: num_races
+        description: "Number of times driver 1 beats driver 2 in qualification"
+      - name: driver1_id
+        description: "Foreign key to drivers table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'drivers')
+                field: driverId
+      - name: driver2_id
+        description: "Foreign key to drivers table"
+        tests:
+          - relationships:
+              arguments:
+                to: source('f1_analysis', 'drivers')
+                field: driverId
+      - name: driver1_forename
+        description: "Firstname of the driver 1"
+      - name: driver1_surname
+        description: "Firstname of the driver 1"
+      - name: driver1_forename
+        description: "Firstname of the driver 2"
+      - name: driver1_surname
+        description: "Firstname of the driver 2"
+      - name: constructorName
+        description: "Name of the constructor"
