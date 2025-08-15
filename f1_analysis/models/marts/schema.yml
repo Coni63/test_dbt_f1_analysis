@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: all_time_best_winners
+    description: "Top 10 drivers with most victories"
+    columns:
+      - name: firstName
+        description: "firstName of the driver"
+      - name: lastName
+        description: "lastName of the driver"
+      - name: victory
+        description: "number of victories"

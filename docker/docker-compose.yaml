@@ -1,0 +1,15 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:17.5
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    volumes:
+      - ./etc/postgres/data:/var/lib/postgresql/data
+      - ./etc/postgres/initdb/create_schema.sql:/docker-entrypoint-initdb.d/create_schema.sql
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password

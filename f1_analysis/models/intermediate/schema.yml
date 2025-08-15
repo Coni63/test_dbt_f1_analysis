@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: winner_per_race
+    description: "List winner driver per race"
+    columns:
+      - name: circuitName
+        description: "Name of the circuit"
+      - name: circuitCountry
+        description: "Country of the circuit"
+      - name: year
+        description: "year of the race"
+      - name: firstName
+        description: "firstName of the driver"
+      - name: lastName
+        description: "lastName of the driver"

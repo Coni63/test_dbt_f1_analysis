@@ -1,0 +1,4 @@
+.venv
+docker/etc/postgres/data
+f1_analysis/target
+**/dbt.log
